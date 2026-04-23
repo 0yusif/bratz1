@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bratz Official | Join the Clique</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <section class="hero-section">
+        <div class="main-background"></div>
+        <div class="overlay"></div>
+        
+        <div class="register-card">
+            <div class="bratz-logo">BRATZ</div>
+            <p class="tagline">FRIENDS FOREVER</p>
+            
+            <form>
+                <div class="input-group">
+                    <input type="text" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="glow-button">JOIN THE SQUAD</button>
+            </form>
+            <p class="scroll-hint">Scroll down for more magic ↓</p>
+        </div>
+    </section>
+
+  <section class="content-section">
+    <div class="info-box">
+        <h2>Passion for Fashion</h2>
+        <p>Express yourself with the most iconic style icons. The girls with a passion for fashion are back and better than ever!</p>
+        <a href="#" class="btn-secondary">Explore Styles</a>
+    </div>
+    
+    <div class="image-holder">
+        <img src="https://i.pinimg.com/736x/6b/af/50/6baf50da09f8703a5c1bc6909b6f86d2.jpg" alt="Bratz Squad">
+    </div>
+</section>
+
+    <section class="parallax-divider">
+        <div class="divider-text">UNLEASH YOUR SPARKLE</div>
+    </section>
+
+    <section class="footer-section">
+        <h3>Don't miss out!</h3>
+        <p>Be part of the biggest fashion event of the season.</p>
+        <a href="#" class="final-button">GET STARTED NOW</a>
+    </section>
+    <div id="premium-cursor"></div>
+
+<div id="sparkle-trail-container"></div>
+
+<style>
+    /* 1. Əsas Dairə Kursorun Stili */
+    #premium-cursor {
+        width: 15px;
+        height: 15px;
+        background: white; /* Mərkəzi ağ olsun */
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none; /* Düymələrə basmağa mane olmasın */
+        z-index: 10001; /* Çox yuxarıda olsun */
+        mix-blend-mode: exclusion; /* Arxa fon rənginə görə rəng dəyişsin - super effekt! */
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px var(--cyan);
+        transition: transform 0.1s ease-out, width 0.2s ease, height 0.2s ease;
+    }
+
+    /* 2. Parıltıların (Trail) Stili */
+    .sparkle {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        opacity: 1;
+        transition: transform 1s ease-out, opacity 1s ease-out;
+    }
+
+    /* Düymələrin üzərinə gələndə dairəni böyüt */
+    #premium-cursor.active {
+        width: 40px;
+        height: 40px;
+        background: transparent;
+        border: 2px solid white;
+        box-shadow: 0 0 15px var(--pink);
+    }
+</style>
+
+<script>
+    const cursor = document.getElementById('premium-cursor');
+    const trailContainer = document.getElementById('sparkle-trail-container');
+    
+    // Siçanın koordinatlarını saxlayırıq
+    let mouseX = 0;
+    let mouseY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        
+        // Əsas dairəni siçanın mərkəzinə gətir
+        cursor.style.transform = `translate(${mouseX - (cursor.offsetWidth / 2)}px, ${mouseY - (cursor.offsetHeight / 2)}px)`;
+        
+        // Parıltı yaradan funksiyanı çağır
+        createSparkle();
+    });
+
+    // Parıltı yaradan funksiya
+    function createSparkle() {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+        
+        // Bratz rənglərini təsadüfi seçək (çəhrayı, göy, sarı)
+        const colors = ['#f20089', '#23fcfc', '#f4ff5e'];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        sparkle.style.background = randomColor;
+        sparkle.style.boxShadow = `0 0 10px ${randomColor}, 0 0 20px ${randomColor}`;
+
+        // Parıltının mövqeyi (siçanın yanında)
+        sparkle.style.left = mouseX - 5 + 'px';
+        sparkle.style.top = mouseY - 5 + 'px';
+        
+        // Təsadüfi ölçü
+        const size = Math.random() * 8 + 4 + 'px';
+        sparkle.style.width = size;
+        sparkle.style.height = size;
+
+        trailContainer.appendChild(sparkle);
+
+        // Bir neçə saniyə sonra parıltını yox et və hərəkət etdir
+        setTimeout(() => {
+            // Təsadüfi istiqamətə hərəkət
+            const randomX = (Math.random() - 0.5) * 100;
+            const randomY = (Math.random() - 0.5) * 100;
+            sparkle.style.transform = `translate(${randomX}px, ${randomY}px) scale(0)`;
+            sparkle.style.opacity = '0';
+            
+            // 1 saniyədən sonra elementi sil
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1000);
+        }, 50); // Çox qısa müddətdən sonra hərəkətə başlasın
+    }
+
+    // Düymələrin üzərinə gələndə dairəni böyüt
+    document.querySelectorAll('button, a, .glow-button').forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            cursor.classList.add('active');
+        });
+        item.addEventListener('mouseleave', () => {
+            cursor.classList.remove('active');
+        });
+    });
+</script>
+
+</body>
+</html>
